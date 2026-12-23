@@ -21,6 +21,14 @@
     font-family: 'DM Sans', sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
+  	  }
+
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+    radial-gradient(circle at 15% 20%, rgba(0,232,122,.10), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(0,232,122,.07), transparent 40%),
+    radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px;
   }
 
   /* ---- NAV ---- */
@@ -292,37 +300,32 @@
   }
 
   /* ---- PROJECTS ---- */
-  .projects-section {
-    margin-bottom: 80px;
-    animation: fadeUp 0.6s 0.35s ease both;
-  }
-
-  .projects-placeholder {
-    border: 1px solid var(--border2);
-    padding: 56px 40px;
-    text-align: center;
-    background: var(--bg2);
-    position: relative;
-    overflow: hidden;
-  }
-  .projects-placeholder::before {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--border2);
-    display: block;
-    margin-bottom: 12px;
-  }
-  .projects-placeholder p {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9rem;
-    color: var(--dim);
-    letter-spacing: 0.05em;
-  }
-
-  .project-info{
-    margin-bottom:20px;  
-  }
+  .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  transition: border-color .25s, transform .25s;
+}
+.card:hover { border-color: var(--green); transform: translateY(-4px); }
+.card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.card p { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.buttons { display: flex; gap: 10px; margin-top: auto; }
+.btn {
+  color: var(--green);
+  border: 1px solid var(--border);
+  padding: 7px 16px;
+  font-size: .8rem;
+  text-decoration: none;
+}
+.btn:hover { background: var(--green-glow); }
 
   /* ---- FOOTER ---- */
   footer {
@@ -361,3 +364,14 @@
     transition: opacity 0.55s ease, transform 0.55s ease;
   }
   .reveal.visible { opacity: 1; transform: none; }
+
+
+@media (max-width: 600px) {
+  main { padding: 90px 20px 40px; }
+  nav { padding: 16px 20px; }
+  .hero { flex-direction: column; text-align: center; }
+  .name { font-size: 2.1rem; }
+  .tagline { justify-content: center; }
+  .socials { margin-inline: auto; }
+  .ticker-outer { --r: 140px; }
+}

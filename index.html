@@ -28,7 +28,10 @@
     <!-- <div class="avatar">KM</div> -->
     <div class="avatar-pic"><img class="avatar" src="assets/my_image.jpg" alt="Kushal Maharjan"></div>
     <div class="hero-text">
-      <h1 class="name">Kushal <em>Maharjan</em></h1>
+      <h1 class="name" aria-label="Kushal Maharjan">
+        <span class="scramble" aria-hidden="true">Kushal</span>
+        <em class="scramble" aria-hidden="true">Maharjan</em>
+      </h1>
       <div class="tagline">Kathmandu, Nepal</div>
       <div class="socials">
         <a class="social-link" href="https://github.com/Kushaaalmaharjan" target="_blank"><img src="assets/github.svg" alt="GitHub" height="30px"></a>
@@ -154,45 +157,48 @@
 
   <!-- PROJECTS -->
   <section class="projects-section reveal" id="projects">
-    <div class="section-label">projects</div>
-    <div class="projects-placeholder">
-      <div class="project">
-        <div class="project-image">
-          <img src="assets/renderer.png" alt="renderer" style="height: 275px; width: 300px; object-fit: cover;">
-        </div>
-        <div class="project-info">
-          <h3 class="project-title"> A 3D rendered cube, square and triangle made with openGL that has a camera movement function</h3>
-          <p class="project-description">Stay tuned for upcoming additions to this project!</p>
-          <a class="project-link" href="https://github.com/Kushaaalmaharjan/3D-renderer" target="_blank">View Project</a>
-        </div>
-        <div class="project-image">
-          <img src="assets/pong.png" alt="pong" style="height: 300px; width: 390px; object-fit: cover;">
-        </div>
-        <div class="project-info">
-          <h3 class="project-title"> A pong game made using raylib</h3>
-          <p class="project-description">This was a beginner project made to learn about raylib more.</p>
-          <a class="project-link" href="https://github.com/Kushaaalmaharjan/Pong-game" target="_blank">View Project</a>
-        </div>
-        <div class="project-image">
-          <img src="assets/kwordle.png" alt="pong" style="height: 300px; width: 390px; object-fit: cover;">
-        </div>
-        <div class="project-info">
-          <h3 class="project-title"> Kwordle - A wordle clone</h3>
-          <p class="project-description">This was a beginner project made to learn about react. A lot of work still needs to be done in this to view this as a full game.</p>
-          <a class="project-link" href="https://kushaaalmaharjan.github.io/kwordle/" target="_blank">View Project</a>
-        </div>
-	<div class="project-image">
-          <img src="assets/unsorted.png" alt="pong" style="height: 300px; width: 390px; object-fit: cover;">
-        </div>
-	<div class="project-info">
-	  <h3 class="project-title"> Sortv - A Quick Sort Visualizer</h3>
-          <p class="project-description">This was a project dont to make a sorting visualzer.</p>
-          <a class="project-link" href="https://github.com/Kushaaalmaharjan/Sorting-Visualizer" target="_blank">View Project</a>
-        </div>
-	
+  <div class="section-label">projects</div>
+  <div class="projects-grid">
+
+    <article class="card">
+      <img src="assets/renderer.png" alt="3D renderer">
+      <h3>3D Renderer</h3>
+      <p>A cube, square and triangle in OpenGL, with camera movement.</p>
+      <div class="buttons">
+        <a class="btn" href="https://github.com/Kushaaalmaharjan/3D-renderer" target="_blank">GitHub</a>
       </div>
-    </div>
-  </section>
+    </article>
+
+    <article class="card">
+      <img src="assets/pong.png" alt="Pong game">
+      <h3>Pong</h3>
+      <p>A beginner project to learn raylib.</p>
+      <div class="buttons">
+        <a class="btn" href="https://github.com/Kushaaalmaharjan/Pong-game" target="_blank">GitHub</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/kwordle.png" alt="Kwordle game">
+      <h3>Kwordle</h3>
+      <p>A Wordle clone made to learn React. Still a work in progress.</p>
+      <div class="buttons">
+        <a class="btn" href="https://kushaaalmaharjan.github.io/kwordle/" target="_blank">Play</a>
+        <a class="btn" href="https://github.com/Kushaaalmaharjan/kwordle" target="_blank">GitHub</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/unsorted.png" alt="Sorting visualizer">
+      <h3>Sortv</h3>
+      <p>A quick sort visualizer.</p>
+      <div class="buttons">
+        <a class="btn" href="https://github.com/Kushaaalmaharjan/Sorting-Visualizer" target="_blank">GitHub</a>
+      </div>
+    </article>
+
+  </div>
+</section>
 
 </main>
 
@@ -213,6 +219,24 @@
     { threshold: 0.08 }
   );
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.scramble').forEach(unscramble);
+}
+async function unscramble(el) {
+  const letters = [...el.textContent].map((ch, i) => ({ ch, i }));
+  const draw = () => el.textContent = letters.map(l => l.ch).join('');
+  letters.sort(() => Math.random() - 0.5);   // shuffle
+  draw();
+  for (let t = 0; t < letters.length; t++) {
+    await new Promise(r => setTimeout(r, 360));   // wait so you can see it
+    const j = letters.findIndex(l => l.i === t);  // find the letter for spot t
+    [letters[t], letters[j]] = [letters[j], letters[t]];  // swap it in
+    draw();
+  }
+}
+
+document.querySelectorAll('.scramble').forEach(unscramble);
 </script>
 </body>
 </html>
